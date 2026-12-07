@@ -1,0 +1,66 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+---
+
+<Layout>
+  {/* Adicionado dark:bg-[#E5E4D7] para o fundo não mudar */}
+  <section class="bg-[#E5E4D7] dark:bg-[#E5E4D7] min-h-screen py-12 px-6 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      {/* Forçando a cor do ícone de voltar */}
+      <a href="/" class="inline-block mb-8 !text-black hover:scale-110 transition-transform">
+        <Icon name="tabler:arrow-left" class="w-8 h-8" />
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          {/* Título: Forçado para cinza quase preto */}
+          <h1 class="text-4xl font-bold mb-6 !text-gray-900">Painel de chamados - Suporte de tecnologia </h1>
+          
+          {/* Descrição: Alterado de text-gray-400 para !text-gray-800 (mais escuro e legível) */}
+          <p class="!text-black text-base leading-relaxed text-justify mb-8">
+Desenvolvi um projeto de rede corporativa no Cisco Packet Tracer, simulando a infraestrutura de TI de uma empresa, com foco em segmentação de rede, conectividade, segurança e administração de serviços.
+
+O ambiente foi estruturado com quatro VLANs (TI, RH, Financeiro e Servidores), utilizando sub-redes independentes para organizar e controlar a comunicação entre os departamentos.
+
+Principais configurações e tecnologias utilizadas:
+- Criação e configuração de VLANs e portas trunk (802.1Q).
+- Roteamento entre VLANs utilizando Router-on-a-Stick.
+- Configuração de DHCP para distribuição automática de endereços IP.
+- Configuração de DNS e servidor HTTP para hospedagem de uma intranet.
+- Implementação de NAT/PAT para acesso à rede externa.
+- Aplicação de ACLs para restringir a comunicação entre departamentos.
+- Configuração de roteamento entre a rede corporativa e um ambiente externo simulado.
+
+Também realizei testes de conectividade com ping, tracert e nslookup, além de validar as configurações utilizando comandos como show vlan brief, show ip route, show ip nat translations e show access-lists.
+
+O projeto foi uma oportunidade de aprofundar meus conhecimentos em infraestrutura de redes, protocolos TCP/IP, endereçamento IPv4, segmentação de redes, roteamento e segurança, simulando situações encontradas em ambientes corporativos reais.
+
+Tecnologia utilizada: Cisco Packet Tracer.
+
+</p> {/* Ícones de Tecnologia: Python, Matemática e Gráficos */}
+<div class="flex gap-6 mb-10">
+  <!-- Fonte de dados -->
+  <Icon name="tabler:table" class="w-10 h-10 text-green-600" title="Google Sheets" />
+
+  <!-- Business Intelligence / Dashboard -->
+  <Icon name="tabler:chart-infographic" class="w-10 h-10 text-blue-600" title="Business Intelligence" />
+
+  <!-- Gestão de chamados -->
+  <Icon name="tabler:ticket" class="w-10 h-10 text-purple-600" title="Chamados de TI" />
+</div>
+
+          <a href="https://github.com/guricartee/painel-de-chamados-tecnologia" target="_blank" class="inline-block">
+            <Icon name="tabler:brand-github" class="w-12 h-12 !text-black hover:scale-110 transition-transform" />
+          </a>
+        </div>
+
+        <div class="flex justify-center gap-6 flex-wrap">
+          <img src="/images/dashboard-chamados.png" class="rounded-xl shadow-lg border border-gray-400" style="width: 420px;" alt="Screenshot 1" />
+          <img src="/images/dashboard-chamados2.png" class="rounded-xl shadow-lg border border-gray-400"  style="width: 420px;" alt="Screenshot 1" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
