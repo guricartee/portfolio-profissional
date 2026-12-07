@@ -1,0 +1,64 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+---
+
+<Layout>
+  {/* Adicionado dark:bg-[#E5E4D7] para o fundo não mudar */}
+  <section class="bg-[#E5E4D7] dark:bg-[#E5E4D7] min-h-screen py-12 px-6 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      {/* Forçando a cor do ícone de voltar */}
+      <a href="/" class="inline-block mb-8 !text-black hover:scale-110 transition-transform">
+        <Icon name="tabler:arrow-left" class="w-8 h-8" />
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          {/* Título: Forçado para cinza quase preto */}
+          <h1 class="text-4xl font-bold mb-6 !text-gray-900">Projeto de Infraestrutura de Redes  – Roteamento, DHCP, DNS, HTTP e E-mail entre Duas Filiais </h1>
+          
+          {/* Descrição: Alterado de text-gray-400 para !text-gray-800 (mais escuro e legível) */}
+          <p class="!text-black text-base leading-relaxed text-justify mb-8">
+Desenvolvi este projeto no Cisco Packet Tracer com o objetivo de simular a infraestrutura de rede de uma empresa com duas filiais, permitindo que ambas se comunicassem e compartilhassem serviços mesmo estando em redes diferentes.
+
+Durante o desenvolvimento, configurei dois roteadores Cisco 1841, switches e 20 computadores, utilizando roteamento estático para estabelecer a comunicação entre as filiais.
+
+Também trabalhei na configuração de diferentes serviços de rede, buscando reproduzir situações que podem ser encontradas no ambiente corporativo:
+
+- Roteamento estático: comunicação entre as redes das duas filiais.
+- DHCP: distribuição automática de endereços IP, gateways e DNS.
+- DNS: resolução de nomes de domínio para facilitar o acesso aos serviços.
+- HTTP: hospedagem de um site acessível pelos computadores das duas filiais.
+- E-mail (SMTP/POP3): configuração de contas para envio e recebimento de mensagens entre usuários das diferentes redes.
+
+Para validar o funcionamento, realizei testes de conectividade com Ping, análise das tabelas de roteamento com `show ip route` e rastreamento do caminho dos pacotes utilizando `tracert`.
+
+Um dos resultados foi conseguir acessar, a partir de um computador da Filial B, um site hospedado na Filial A utilizando o nome de domínio, além de realizar a troca de e-mails entre computadores das duas unidades.
+
+Foi um projeto importante para colocar em prática meus conhecimentos de redes, entender melhor como os serviços se comunicam e desenvolver habilidades de configuração e diagnóstico de problemas em ambientes de infraestrutura de TI.
+
+</p> {/* Ícones de Tecnologia: Python, Matemática e Gráficos */}
+<div class="flex gap-6 mb-10">
+  <!-- Fonte de dados -->
+  <Icon name="tabler:table" class="w-10 h-10 text-green-600" title="Google Sheets" />
+
+  <!-- Business Intelligence / Dashboard -->
+  <Icon name="tabler:chart-infographic" class="w-10 h-10 text-blue-600" title="Business Intelligence" />
+
+  <!-- Gestão de chamados -->
+  <Icon name="tabler:ticket" class="w-10 h-10 text-purple-600" title="Chamados de TI" />
+</div>
+
+          <a href="https://github.com/guricartee/rede-duas-filias-dhcp-dns-http-email" target="_blank" class="inline-block">
+            <Icon name="tabler:brand-github" class="w-12 h-12 !text-black hover:scale-110 transition-transform" />
+          </a>
+        </div>
+
+        <div class="flex justify-center gap-6 flex-wrap">
+          <img src="/images/rede-filiais.png" class="rounded-xl shadow-lg border border-gray-400" style="width: 420px;" alt="Screenshot 1" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
