@@ -1,0 +1,64 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+---
+
+<Layout>
+  {/* Adicionado dark:bg-[#E5E4D7] para o fundo não mudar */}
+  <section class="bg-[#E5E4D7] dark:bg-[#E5E4D7] min-h-screen py-12 px-6 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      {/* Forçando a cor do ícone de voltar */}
+      <a href="/" class="inline-block mb-8 !text-black hover:scale-110 transition-transform">
+        <Icon name="tabler:arrow-left" class="w-8 h-8" />
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          {/* Título: Forçado para cinza quase preto */}
+          <h1 class="text-4xl font-bold mb-6 !text-gray-900">Dashboard de Métricas de Qualidade de Software </h1>
+          
+          {/* Descrição: Alterado de text-gray-400 para !text-gray-800 (mais escuro e legível) */}
+          <p class="!text-black text-base leading-relaxed text-justify mb-8">
+
+Projeto acadêmico desenvolvido em equipe na disciplina de Garantia da Qualidade de Software (SQA), durante o 4º semestre de Análise e Desenvolvimento de Sistemas, na Universidade São Judas Tadeu (USJT).
+
+O objetivo foi desenvolver um dashboard interativo para monitoramento e análise da qualidade de software de uma plataforma fictícia de pagamentos instantâneos (Pix), denominada Banco ZeroZero. A proposta foi demonstrar como indicadores de qualidade podem auxiliar equipes técnicas e gestores na identificação de riscos, prevenção de falhas e tomada de decisões.
+
+O projeto foi estruturado com base na abordagem GQM (Goal-Question-Metric), relacionando objetivos, perguntas e métricas. Foram definidos nove objetivos e 21 métricas, contemplando diferentes dimensões da qualidade de software, como desempenho, confiabilidade, segurança, manutenibilidade, eficácia dos testes e consistência financeira.
+
+Também foram aplicados conceitos de métricas DORA, Engenharia de Confiabilidade de Sites (SRE), indicadores SLI/SLO, orçamento de erro e características de qualidade da norma ISO/IEC 25010.
+
+O dashboard foi organizado em visões específicas para Engenharia, QA/SQA, SRE/Operações, Produto e Gestão, além de um catálogo de métricas. Entre suas funcionalidades, destacam-se:
+• Monitoramento de indicadores de desempenho, disponibilidade e taxa de erros;
+• Análise de cobertura de testes, mutation score e complexidade de código;
+• Visualização de latência por serviço e consumo do orçamento de erro;
+• Navegação por indicadores para consultar definições, metas, limites e ações recomendadas;
+• Simulação de um cenário de regressão de software, desde a reprovação no quality gate até a identificação do problema e sua correção.
+O protótipo funcional foi desenvolvido em HTML e JavaScript, utilizando a biblioteca Chart.js para a construção de gráficos e visualizações interativas, podendo ser executado localmente, sem necessidade de conexão com a internet.
+
+
+</p> {/* Ícones de Tecnologia: Python, Matemática e Gráficos */}
+<div class="flex gap-6 mb-10">
+  <!-- Fonte de dados -->
+  <Icon name="tabler:table" class="w-10 h-10 text-green-600" title="Google Sheets" />
+
+  <!-- Business Intelligence / Dashboard -->
+  <Icon name="tabler:chart-infographic" class="w-10 h-10 text-blue-600" title="Business Intelligence" />
+
+  <!-- Gestão de chamados -->
+  <Icon name="tabler:ticket" class="w-10 h-10 text-purple-600" title="Chamados de TI" />
+</div>
+
+          <a href="https://github.com/guricartee/painel-de-chamados-tecnologia" target="_blank" class="inline-block">
+            <Icon name="tabler:brand-github" class="w-12 h-12 !text-black hover:scale-110 transition-transform" />
+          </a>
+        </div>
+
+        <div class="flex justify-center gap-6 flex-wrap">
+          <img src="/images/dashboard-metricas.png" class="rounded-xl shadow-lg border border-gray-400" style="width: 420px;" alt"Visão geral" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
