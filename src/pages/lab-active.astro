@@ -1,0 +1,56 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { Icon } from 'astro-icon/components';
+
+---
+
+<Layout>
+  {/* Adicionado dark:bg-[#E5E4D7] para o fundo não mudar */}
+  <section class="bg-[#E5E4D7] dark:bg-[#E5E4D7] min-h-screen py-12 px-6 transition-colors">
+    <div class="max-w-6xl mx-auto">
+      {/* Forçando a cor do ícone de voltar */}
+      <a href="/" class="inline-block mb-8 !text-black hover:scale-110 transition-transform">
+        <Icon name="tabler:arrow-left" class="w-8 h-8" />
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div>
+          {/* Título: Forçado para cinza quase preto */}
+          <h1 class="text-4xl font-bold mb-6 !text-gray-900">Lab de Active Directory com Windows Server 2022 </h1>
+          
+          {/* Descrição: Alterado de text-gray-400 para !text-gray-800 (mais escuro e legível) */}
+          <p class="!text-black text-base leading-relaxed text-justify mb-8">
+Montei esse lab de Active Directory do zero no VirtualBox, com Windows Server 2022, pra praticar de verdade o que eu estudava e entender melhor o que acontece por trás de cadastro de usuário, permissão e política de grupo.
+
+O que tem nele:
+• Controlador de domínio (SRV-DC01) com o domínio lab.local
+• Estrutura de OUs de uma empresa fictícia, com TI, RH e Financeiro, cada um com usuários e grupo de segurança próprio
+• 3 GPOs vinculadas em níveis diferentes: papel de parede, bloqueio do Painel de Controle e mapeamento da pasta do RH
+• Pasta compartilhada do RH com permissão dada ao grupo, e não a usuários individuais
+• Conferência de tudo pelo PowerShell (Get-ADDomain, Get-ADGroupMember e icacls)
+
+</p> {/* Ícones de Tecnologia: Python, Matemática e Gráficos */}
+<div class="flex gap-6 mb-10">
+  <!-- Fonte de dados -->
+  <Icon name="tabler:table" class="w-10 h-10 text-green-600" title="Google Sheets" />
+
+  <!-- Business Intelligence / Dashboard -->
+  <Icon name="tabler:chart-infographic" class="w-10 h-10 text-blue-600" title="Business Intelligence" />
+
+  <!-- Gestão de chamados -->
+  <Icon name="tabler:ticket" class="w-10 h-10 text-purple-600" title="Chamados de TI" />
+</div>
+
+          <a href="https://github.com/guricartee/lab-active-directory-windows-server-2022" target="_blank" class="inline-block">
+            <Icon name="tabler:brand-github" class="w-12 h-12 !text-black hover:scale-110 transition-transform" />
+          </a>
+        </div>
+
+        <div class="flex justify-center gap-6 flex-wrap">
+          <img src="/images/lab-active.png" class="rounded-xl shadow-lg border border-gray-400" style="width: 420px;" alt="Screenshot 1" />
+          <img src="/images/lab-active-gpo.png" class="rounded-xl shadow-lg border border-gray-400"  style="width: 420px;" alt="Screenshot 1" />
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
