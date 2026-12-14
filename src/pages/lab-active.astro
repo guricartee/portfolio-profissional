@@ -20,14 +20,19 @@ import { Icon } from 'astro-icon/components';
           
           {/* Descrição: Alterado de text-gray-400 para !text-gray-800 (mais escuro e legível) */}
           <p class="!text-black text-base leading-relaxed text-justify mb-8">
-Montei esse lab de Active Directory do zero no VirtualBox, com Windows Server 2022, pra praticar de verdade o que eu estudava e entender melhor o que acontece por trás de cadastro de usuário, permissão e política de grupo.
+Desenvolvi um laboratório prático de infraestrutura de TI utilizando Oracle VirtualBox e Windows Server 2022, com o objetivo de aprofundar meus conhecimentos em administração de servidores, Active Directory, gerenciamento de usuários, permissões e políticas de grupo (GPO).
 
-O que tem nele:
-• Controlador de domínio (SRV-DC01) com o domínio lab.local
-• Estrutura de OUs de uma empresa fictícia, com TI, RH e Financeiro, cada um com usuários e grupo de segurança próprio
-• 3 GPOs vinculadas em níveis diferentes: papel de parede, bloqueio do Painel de Controle e mapeamento da pasta do RH
-• Pasta compartilhada do RH com permissão dada ao grupo, e não a usuários individuais
-• Conferência de tudo pelo PowerShell (Get-ADDomain, Get-ADGroupMember e icacls)
+O ambiente foi configurado com um servidor controlador de domínio (SRV-DC01) e uma máquina cliente Windows 10, utilizando o domínio `lab.local`. Inicialmente, configurei duas interfaces de rede no servidor, com endereçamento IP estático e DNS, preparando a infraestrutura para a implantação dos serviços de domínio.
+
+Durante o projeto, realizei a instalação e configuração do Active Directory Domain Services (AD DS), criação da estrutura organizacional (OUs) e gerenciamento de usuários e grupos de segurança, simulando uma empresa com três departamentos: TI, RH e Financeiro.
+
+Também implementei três políticas de grupo (GPOs): personalização do papel de parede para o domínio, bloqueio do Painel de Controle para o departamento Financeiro e mapeamento de uma pasta compartilhada para o RH. Além disso, configurei permissões de compartilhamento e acesso à pasta departamental, utilizando grupos de segurança para centralizar o gerenciamento de privilégios.
+
+Para validar as configurações, utilizei comandos PowerShell, como `Get-ADDomain` e `Get-ADGroupMember`, além de ferramentas administrativas do Windows Server.
+
+O projeto proporcionou experiência prática com administração de ambientes Windows, gerenciamento centralizado de usuários, controle de acesso, serviços de diretório e políticas corporativas, conhecimentos fundamentais para atuação em Infraestrutura de TI e Suporte Técnico.
+
+**Tecnologias e ferramentas:** Windows Server 2022, Windows 10, Oracle VirtualBox, Active Directory, AD DS, Group Policy Management (GPO), PowerShell e ICACLS.
 
 </p> {/* Ícones de Tecnologia: Python, Matemática e Gráficos */}
 <div class="flex gap-6 mb-10">
@@ -47,8 +52,8 @@ O que tem nele:
         </div>
 
         <div class="flex justify-center gap-6 flex-wrap">
-          <img src="/images/lab-active.png" class="rounded-xl shadow-lg border border-gray-400" style="width: 420px;" alt="Screenshot 1" />
-          <img src="/images/lab-active-gpo.png" class="rounded-xl shadow-lg border border-gray-400"  style="width: 420px;" alt="Screenshot 1" />
+          <img src="/images/lab-active.png" class="w-full max-w-[520px] h-auto object-contain rounded-xl shadow-lg border border-gray-400 mx-auto" style="width: 520px;" alt="Screenshot 1" />
+          <img src="/images/lab-active-gpo.png" class="w-full max-w-[520px] h-auto object-contain rounded-xl shadow-lg border border-gray-400 mx-auto"  style="width: 520px;" alt="Screenshot 1" />
         </div>
       </div>
     </div>
