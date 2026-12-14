@@ -2,22 +2,11 @@ import { getPermalink, getBlogPermalink, getAsset } from './utils/permalinks';
 
 export const headerData = {
   links: [
-    {
-      text: 'HOME',
-      href: '/',
-    },
-    {
-      text: 'SOBRE',
-      href: '#sobre',
-    },
-    {
-      text: 'PROJETOS',
-      href: '#projetos',
-    },
-    {
-      text: 'ACADÊMICO',
-      href: '#academico',
-    },
+  { text: 'Sobre', href: '/#sobre' },
+  { text: 'Projetos', href: '/#projetos' },
+  { text: 'Experiência', href: '/experiencia' },
+  { text: 'Certificados', href: '/certificados' },
+  { text: 'Contato', href: '/#contato' },
   ],
   actions: [{ text: 'GitHub', href: 'https://github.com/guricartee', target: '_blank' }],
 };
