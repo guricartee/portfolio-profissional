@@ -1,67 +1,37 @@
 site:
-  name: Portfólio
-  site: 'https://astrowind.vercel.app'
+  name: Gustavo Ricarte
+  site: 'https://gustavoricarte.vercel.app'
   base: '/'
   trailingSlash: false
 
-  googleSiteVerificationId: orcPxI47GSa-cRvY11tUe6iGg2IO_RPvnA1q95iEM3M
+  # googleSiteVerificationId: remova ou use o SEU código (veja abaixo)
 
 # Default SEO metadata
 metadata:
   title:
-    default: AstroWind
-    template: '%s — AstroWind'
-  description: "\U0001F680 Suitable for Startups, Small Business, Sass Websites, Professional Portfolios, Marketing Websites, Landing Pages & Blogs."
+    default: Gustavo Ricarte | Suporte e Infraestrutura de TI
+    template: '%s — Gustavo Ricarte'
+  description: "Portfólio de Gustavo Ricarte, estudante de ADS em suporte e infra de TI: Active Directory, redes (Cisco Packet Tracer), SQL e dashboards."
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: AstroWind
+    site_name: Gustavo Ricarte
     images:
-      - url: '~/assets/images/default.png'
+      - url: '~/assets/images/og-gustavo.png'
         width: 1200
-        height: 628
+        height: 630
     type: website
   twitter:
-    handle: '@arthelokyo'
-    site: '@arthelokyo'
     cardType: summary_large_image
 
 i18n:
-  language: en
+  language: pt-BR
   textDirection: ltr
 
 apps:
   blog:
-    isEnabled: true
-    postsPerPage: 6
-
-    post:
-      isEnabled: true
-      permalink: '/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
-      robots:
-        index: true
-
-    list:
-      isEnabled: true
-      pathname: 'blog' # Blog main path, you can change this to "articles" (/articles)
-      robots:
-        index: true
-
-    category:
-      isEnabled: true
-      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
-      robots:
-        index: true
-
-    tag:
-      isEnabled: true
-      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
-      robots:
-        index: false
-
-    isRelatedPostsEnabled: true
-    relatedPostsCount: 4
+    isEnabled: false
 
 analytics:
   vendors:
