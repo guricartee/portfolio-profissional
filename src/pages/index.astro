@@ -211,35 +211,37 @@ const projects = [
     </div>
   </div>
 </section>
+<p id="projectEmpty" class="text-gray-400 mt-8" style="display:none">
+  Nenhum projeto encontrado.
+</p>
 
-{/* Adicione este script no final do seu arquivo .astro */}
 <script>
-  // Aguarda o DOM estar pronto
-  document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('projectSearch');
-    const projectCards = document.querySelectorAll('.project-card');
+  const normalize = (s: string) =>
+    s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-    if (searchInput) {
-      // Ouve cada letra digitada
-      searchInput.addEventListener('input', (e) => {
-        const searchTerm = e.target.value.toLowerCase();
+  function initProjectSearch() {
+    const input = document.getElementById('projectSearch') as HTMLInputElement | null;
+    if (!input) return;
 
-        // Passa por todos os cards de projetos
-        projectCards.forEach(card => {
-          // Busca o título dentro da tag <h3> do card
-          const titleElement = card.querySelector('h3');
-          const title = titleElement ? titleElement.textContent.toLowerCase() : '';
+    const cards = document.querySelectorAll<HTMLElement>('.project-card');
+    const empty = document.getElementById('projectEmpty');
 
-          // Se o título incluir o que foi digitado, mostra o card. Se não, esconde.
-          if (title.includes(searchTerm)) {
-            card.style.display = 'block'; // Mostra o card
-          } else {
-            card.style.display = 'none'; // Esconde o card
-          }
-        });
+    input.addEventListener('input', () => {
+      const term = normalize(input.value.trim());
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const match = normalize(card.textContent ?? '').includes(term);
+        card.style.display = match ? '' : 'none';
+        if (match) visible++;
       });
-    }
-  });
+
+      if (empty) empty.style.display = visible ? 'none' : 'block';
+    });
+  }
+
+  // dispara no primeiro load E depois de cada navegação do Astro
+  document.addEventListener('astro:page-load', initProjectSearch);
 </script>
 
  <style is:global>
@@ -304,15 +306,5 @@ const projects = [
   <Fragment slot="bg"><div class="absolute inset-0 bg-white"></div></Fragment>
 </Content>
 
-  <script>
-    const searchInput = document.getElementById('projectSearch') as HTMLInputElement;
-    const projectCards = document.querySelectorAll('.project-card');
-    searchInput?.addEventListener('input', () => {
-      const term = searchInput.value.toLowerCase();
-      projectCards.forEach(card => {
-        const text = card.textContent?.toLowerCase() || '';
-        (card as HTMLElement).style.display = text.includes(term) ? 'block' : 'none';
-      });
-    });
-  </script>
+ 
 </Layout>
